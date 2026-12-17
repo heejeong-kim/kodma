@@ -432,9 +432,7 @@ section.demo-insights .quote.insight{font-size:1.88cqw !important;padding:1.05cq
 
 /* 22페이지: 완료 기준 업무 지시 예시 */
 .recap .stage{justify-content:center;gap:2.15cqw}
-.recap-sample{width:100%;table-layout:fixed;border-collapse:collapse;text-align:left;font-size:1.12cqw;line-height:1.45;color:#a7bbd7;font-weight:400}
-.recap-sample th,.recap-sample td{padding:.55cqw .9cqw;border-bottom:1px solid #385375;vertical-align:middle;text-align:left;word-break:keep-all}
-.recap-sample thead th{background:#15365b;color:#cde1ff;font-weight:600}
-.recap-sample tbody th{font-weight:600;color:#cde1ff}
-.recap-sample tbody tr:last-child th{color:var(--accent)}
-.recap-sample tbody tr:last-child td{color:#cde1ff}
+.recap-sample{width:100%;table-layout:fixed;border-collapse:collapse;text-align:left;font-size:1.2cqw;line-height:1.45;color:#8fa3c0;font-weight:400}
+.recap-sample th,.recap-sample td{padding:.38cqw .85cqw;border-bottom:1px solid #38537555;vertical-align:middle;text-align:left;word-break:keep-all;font-weight:400;color:inherit}
+.recap-sample thead th{background:none;color:inherit}
+.recap-sample tbody th{font-weight:400;color:inherit}
