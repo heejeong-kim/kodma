@@ -69,12 +69,10 @@ h3{margin:1.2cqw 0;font-size:2.45cqw;color:#0a2041;font-weight:600}
 .end .quote{padding:0;background:none;margin:1cqw 0 0;color:var(--accent);font-size:2.35cqw}
 
 #agenda li{height:6cqw}
-#agenda li:has(a){cursor:pointer}
 #agenda li b{white-space:nowrap;font-size:1.84cqw}
 #agenda li.demo{color:#146963;font-size:1.9cqw}
 #agenda li.demo b{color:#13776f;font-size:1.46cqw}
 #agenda li.demo small{color:#486c70;font-size:1.4cqw}
-#agenda li:has(a):hover{background:#eaf1ff}
 nav a{font-size:1.75cqw;padding:.5cqw}
 
 #timing{position:absolute;right:6cqw;top:4cqw;font-size:1.35cqw;padding:.32cqw 1cqw;background:#112950;color:#fff;border-radius:.4cqw}
@@ -421,18 +419,50 @@ section.lesson .quote.insight{font-size:2.24cqw !important;padding:1cqw 1.4cqw !
 
 /* 23페이지: 시연 후 인사이트 */
 .lesson.dark.demo-insights{background:var(--cover-bg);--accent:#62f1d4;--sub:#cde1ff}
-.demo-insights h2{font-size:3.25cqw;margin-top:2.4cqw}
-.demo-insights .stage{inset:14.5cqw 6cqw 7.6cqw;justify-content:center;gap:2.4cqw}
-.insight-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.4cqw 2cqw}
-.insight-grid>div{border-top:.16cqw solid var(--accent);background:#ffffff08;padding:1.05cqw 1.4cqw 1.15cqw;border-radius:0 0 .65cqw .65cqw}
-.insight-grid em{display:block;font-size:1.35cqw;letter-spacing:0}
-.insight-grid h3{font-size:2.23cqw;line-height:1.25;margin:.42cqw 0 .6cqw;letter-spacing:-.055em}
-.insight-grid p{font-size:1.05cqw;line-height:1.4;color:#91a7c7;margin:0;letter-spacing:-.035em}
-section.demo-insights .quote.insight{font-size:1.88cqw !important;padding:1.05cqw .6cqw !important;text-align:center;margin:0;line-height:1.4;background:#12335d}
+main:has(> .demo-insights:not([hidden])) > :is(.network,.corner-art){display:none}
+.demo-insights .stage{inset:5cqw 6cqw 7cqw;justify-content:space-between;gap:2cqw;text-align:center}
+.demo-insights .demo-title{margin:0;font-size:3.9cqw;line-height:1.35;word-break:keep-all}
+.demo-title span{color:var(--accent)}
+.demo-closing{margin:0;font-size:2cqw;font-weight:600;color:var(--sub)}
+.demo-closing strong{color:var(--accent)}
+.insight-cloud{position:relative;align-self:center;width:79cqw;height:24cqw;margin:0;padding:0;list-style:none;border-radius:30px;background:rgba(205,225,255,.06)}
+.insight-cloud li{position:absolute;display:block;height:auto;border:0;left:var(--x);top:var(--y);translate:-50% -50%;color:#fff;font-size:1.04cqw;font-weight:500;line-height:1.3;white-space:nowrap}
+.insight-cloud li:nth-child(1){--x:12%;--y:12%;--float-delay:-5.48s}
+.insight-cloud li:nth-child(2){--x:34%;--y:9%;--float-delay:-10.96s}
+.insight-cloud li:nth-child(3){--x:59%;--y:13%;--float-delay:-16.43s}
+.insight-cloud li:nth-child(4){--x:85%;--y:10%;--float-delay:-3.91s}
+.insight-cloud li:nth-child(5){--x:9%;--y:29%;--float-delay:-9.39s}
+.insight-cloud li:nth-child(6){--x:28%;--y:32%;--float-delay:-14.87s}
+.insight-cloud li:nth-child(7){--x:49%;--y:28%;--float-delay:-2.35s}
+.insight-cloud li:nth-child(8){--x:69%;--y:31%;--float-delay:-7.83s}
+.insight-cloud li:nth-child(9){--x:90%;--y:28%;--float-delay:-13.30s}
+.insight-cloud li:nth-child(10){--x:13%;--y:50%;--float-delay:-0.78s}
+.insight-cloud li:nth-child(11){--x:37%;--y:47%;--float-delay:-6.26s}
+.insight-cloud li:nth-child(12){--x:62%;--y:51%;--float-delay:-11.74s}
+.insight-cloud li:nth-child(13){--x:86%;--y:48%;--float-delay:-17.22s}
+.insight-cloud li:nth-child(14){--x:10%;--y:67%;--float-delay:-4.70s}
+.insight-cloud li:nth-child(15){--x:29%;--y:70%;--float-delay:-10.17s}
+.insight-cloud li:nth-child(16){--x:49%;--y:65%;--float-delay:-15.65s}
+.insight-cloud li:nth-child(17){--x:69%;--y:69%;--float-delay:-3.13s}
+.insight-cloud li:nth-child(18){--x:89%;--y:66%;--float-delay:-8.61s}
+.insight-cloud li:nth-child(19){--x:14%;--y:86%;--float-delay:-14.09s}
+.insight-cloud li:nth-child(20){--x:38%;--y:90%;--float-delay:-1.57s}
+.insight-cloud li:nth-child(21){--x:61%;--y:85%;--float-delay:-7.04s}
+.insight-cloud li:nth-child(22){--x:85%;--y:89%;--float-delay:-12.52s}
+@media(prefers-reduced-motion:no-preference){
+  .insight-cloud li{animation:insight-pulse 18s ease-in-out var(--float-delay,0s) infinite}
+}
+@keyframes insight-pulse{
+  0%,100%{transform:scale(.92);color:#a5b2c4}
+  25%,75%{transform:scale(1.19);color:#fff}
+  50%{transform:scale(1.46);color:var(--accent)}
+}
+
 
 /* 22페이지: 완료 기준 업무 지시 예시 */
-.recap .stage{justify-content:center;gap:2.15cqw}
-.recap-sample{width:100%;table-layout:fixed;border-collapse:collapse;text-align:left;font-size:1.2cqw;line-height:1.45;color:#8fa3c0;font-weight:400}
-.recap-sample th,.recap-sample td{padding:.38cqw .85cqw;border-bottom:1px solid #38537555;vertical-align:middle;text-align:left;word-break:keep-all;font-weight:400;color:inherit}
-.recap-sample thead th{background:none;color:inherit}
-.recap-sample tbody th{font-weight:400;color:inherit}
+.recap .stage{justify-content:center;gap:3.7cqw}
+.recap-demo{position:absolute;bottom:3.6cqw;left:50%;translate:-50% 0;display:inline-flex;align-items:center;gap:.45cqw;padding:.35cqw 1cqw;border:1px solid var(--accent);border-radius:999px;color:var(--accent);font-size:1.2cqw;font-weight:600;text-decoration:none}
+.recap-demo:is(:hover,:focus-visible){background:var(--accent);color:#071833}
+.recap-comment{margin:0;text-align:center;font-size:1.4cqw;line-height:1.5;color:var(--sub);word-break:keep-all}
+.recap-comment small{font-size:.95cqw}
+.recap-comment strong{margin-inline:.65cqw;color:var(--accent);font-weight:600}

@@ -11,7 +11,7 @@ partStarts.forEach((start,i)=>{
 })
 const [prev,next,full]=['prev','next','full'].map(id=>document.getElementById(id))
 const timing=document.querySelector('#timing')
-const schedule=[[2,'도입 3분','11:23'],[7,'1부 8분','11:31'],[12,'2부 11분','11:42'],[17,'3부 8분','11:50'],[21,'4부 8분','11:58'],[23,'요약·시연 6분','12:04'],[24,'질의응답 6분','12:10']]
+const schedule=[[2,'도입 3분','11:23'],[7,'1부 8분','11:31'],[12,'2부 11분','11:42'],[17,'3부 8분','11:50'],[21,'4부 8분','11:58'],[23,'요약·시연·질의응답 12분','12:10']]
 // Stagger content in reading order, including individual cards.
 slides.forEach(slide=>{
  const items=slide.querySelectorAll('#agenda li, .stage > :not(.cards,.matrix), .matrix tr, .cards > div')
@@ -41,7 +41,7 @@ const pageButtons=slides.map((slide,i)=>{
  number.textContent=String(i+1).padStart(2,'0')
  const caption=document.createElement('span')
  const label=slide.matches('#cover')?'표지':slide.matches('#agenda')?'강연 목차':
-   slide.matches('.recap')?'업무 위임의 완료 기준':slide.matches('.demo-insights')?'시연 인사이트':slide.matches('.end')?'감사합니다 · Q&A':
+   slide.matches('.recap')?'업무 위임의 완료 기준':slide.matches('.demo-insights')?'시연 인사이트 · Q&A':
    slide.querySelector('header span').textContent.replace(/^\d+\.\s*/,'')
  caption.textContent=label
  button.append(number,caption)
@@ -81,9 +81,6 @@ onkeydown=e=>{
 function fromHash(){show((Number(location.hash.slice(1))||1)-1)}
 window.addEventListener('hashchange',fromHash)
 fromHash()
-document.querySelectorAll('#agenda li:has(a)').forEach(li=>li.onclick=e=>{
- if(!e.target.closest('a'))show(Number(li.querySelector('a').hash.slice(1))-1)
-})
 // Background network, independent of the cover illustration.
 const network=document.querySelector('.network')
 const routes=[
