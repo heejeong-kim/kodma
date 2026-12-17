@@ -11,7 +11,7 @@ partStarts.forEach((start,i)=>{
 })
 const [prev,next,full]=['prev','next','full'].map(id=>document.getElementById(id))
 const timing=document.querySelector('#timing')
-const schedule=[[2,'도입 3분','11:23'],[7,'1부 8분','11:31'],[14,'2부 16분','11:47'],[19,'3부 8분','11:55'],[23,'4부 8분','12:03'],[24,'강연 요약 1분','12:04'],[25,'질의응답 6분','12:10']]
+const schedule=[[2,'도입 3분','11:23'],[7,'1부 8분','11:31'],[12,'2부 11분','11:42'],[17,'3부 8분','11:50'],[21,'4부 8분','11:58'],[22,'요약·시연 6분','12:04'],[23,'질의응답 6분','12:10']]
 // Stagger content in reading order, including individual cards.
 slides.forEach(slide=>{
  const items=slide.querySelectorAll('#agenda li, .stage > :not(.cards,.matrix), .matrix tr, .cards > div')
@@ -31,10 +31,7 @@ function show(n){
 prev.onclick=()=>show(current-1)
 next.onclick=()=>show(current+1)
 full.onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()
-document.querySelector('main').onclick=e=>{if(!e.target.closest('nav,a,button,li')&&!window.getSelection().toString())show(current+(e.clientX<innerWidth*.25?-1:1))}
-const demoScreen=document.querySelector('#demo-screen')
-document.querySelector('.demo-launch').onclick=()=>demoScreen.showModal()
-demoScreen.onclick=e=>e.stopPropagation()
+document.querySelector('main').onclick=e=>{if(!e.target.closest('nav,a,button,li,#sales-data')&&!window.getSelection().toString())show(current+(e.clientX<innerWidth*.25?-1:1))}
 const picker=document.getElementById('page-picker')
 const jump=document.getElementById('jump')
 const grid=picker.querySelector('.page-grid')
@@ -64,14 +61,15 @@ picker.onclick=e=>{
  if(e.target===picker && (e.clientX<r.left || e.clientX>r.right || e.clientY<r.top || e.clientY>r.bottom))picker.close()
 }
 onkeydown=e=>{
+ if(document.querySelector('#sales-data:popover-open'))return
  if(picker.open){
   const index=pageButtons.indexOf(e.target)
   const delta={ArrowLeft:-1,ArrowRight:1,ArrowUp:-5,ArrowDown:5}[e.key]
   if(delta && index>=0){e.preventDefault();pageButtons[index+delta]?.focus()}
   return
  }
- if(!demoScreen.open && !e.ctrlKey && !e.altKey && !e.metaKey && e.key.toLowerCase()==='g'){jump.click();return}
- if(demoScreen.open || (e.target.closest?.('button') && e.key===' '))return
+ if(!e.ctrlKey && !e.altKey && !e.metaKey && e.key.toLowerCase()==='g'){jump.click();return}
+ if(e.target.closest?.('button') && e.key===' ')return
  if(e.key.toLowerCase()==='t')timing.hidden=!timing.hidden
  if(e.key==='Home')show(0)
  if(e.key==='End')show(slides.length-1)

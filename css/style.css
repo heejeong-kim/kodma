@@ -107,7 +107,8 @@ nav{bottom:1.65cqw}
 }
 
 /* Keep the motif centered with extra space for the expanding rings. */
-.corner-art{position:absolute;top:.922cqw;right:5.472cqw;width:7.656cqw;height:7.656cqw;object-fit:contain;pointer-events:none}
+main{--corner-center:4.75cqw;--corner-right:5.472cqw;--corner-size:7.656cqw;--org-right:calc(var(--corner-right) + var(--corner-size) + 1.2cqw)}
+.corner-art{position:absolute;top:calc(var(--corner-center) - var(--corner-size) / 2);right:var(--corner-right);width:var(--corner-size);height:var(--corner-size);object-fit:contain;pointer-events:none}
 #cover:not([hidden]) ~ .corner-art{display:none}
 #cover[hidden] ~ #timing{right:13cqw}
 .cover-ribbon{position:absolute;top:50%;right:-1.08cqw;transform:translateY(-50%);width:56.16cqw;pointer-events:none;filter:drop-shadow(0 1.2cqw 2cqw #02265480)}
@@ -256,9 +257,10 @@ nav .home{display:grid;place-items:center;border-radius:50%}nav .home:hover{back
 
 .personal .stage.assistants{inset:15.6cqw 6cqw 9.4cqw;display:grid;grid-template-columns:1fr;grid-template-rows:7.2cqw 1fr;gap:1.8cqw}
 .tool-links,.assistant-uses{display:grid;gap:1.1cqw}
-.tool-links{grid-template-columns:1fr .9fr 1.45fr 1.3fr 1.15fr .9fr;gap:.5cqw;border-bottom:1px solid var(--line)}
-.tool-links a{display:flex;align-items:center;justify-content:center;gap:.55cqw;font-size:1.55cqw;white-space:nowrap;padding-bottom:1.2cqw}
-.tool-links img{width:3.5cqw;height:3.5cqw;object-fit:contain;border-radius:.9cqw}
+.tool-links{grid-template-columns:1.08fr .78fr 1.24fr .75fr 1.42fr 1.28fr .92fr;gap:.25cqw;border-bottom:1px solid var(--line)}
+.tool-links a{display:flex;align-items:center;justify-content:center;gap:.42cqw;font-size:1.43cqw;white-space:nowrap;padding-bottom:1.2cqw}
+.tool-links .naver-mark{display:block;flex:none;background:#03c75a;margin-right:.25cqw}
+.tool-links img,.tool-links .naver-mark{width:3cqw;height:3cqw;object-fit:contain;border-radius:.9cqw}
 .assistant-uses{grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,1fr)}
 .assistant-uses>div{display:grid;place-content:center;text-align:center;gap:.5cqw;background:var(--soft);border-radius:30px;color:var(--sub);font-size:1.45cqw}
 .assistant-uses strong{font-size:1.95cqw}
@@ -269,7 +271,7 @@ nav .home{display:grid;place-items:center;border-radius:50%}nav .home:hover{back
 .rankings .lab-row{line-height:2.1;gap:.35cqw;border-top:1px solid #c6d4e2}
 .rankings .points{font-weight:600;font-variant-numeric:tabular-nums}
 
-.tool-links a.duet{font-size:1.48cqw;color:#495f78;gap:.65cqw;white-space:nowrap}
+.tool-links a.duet{font-size:1.34cqw;color:#495f78;gap:.42cqw;white-space:nowrap}
 .tool-links .duet img{background:#fff3ec;padding:.52cqw}
 
 .agent-case .stage{gap:2.3cqw}
@@ -315,3 +317,104 @@ nav .home{display:grid;place-items:center;border-radius:50%}nav .home:hover{back
 .page-grid button:focus-visible{outline:.18cqw solid #00736a;outline-offset:.09cqw}
 
 nav .agenda-link{display:grid;place-items:center;width:3cqw;height:3cqw;padding:0}
+
+main > .org-name{display:none;position:absolute;z-index:2;right:var(--corner-right);width:var(--corner-size);top:1cqw;text-align:center;justify-content:center;font-size:.82cqw;line-height:1.3;letter-spacing:-.025em;font-weight:400;color:var(--sub);white-space:nowrap;pointer-events:none}
+main:has(.lesson:not([hidden])) #timing{top:6.15cqw;right:var(--org-right)}
+
+main:has(> .lesson:not([hidden])) > .corner-art{top:2.4cqw}
+main:has(> .lesson:not([hidden])) > .org-name{display:flex;color:#71839b}
+main:has(> .lesson.dark:not([hidden])) > .org-name{color:#90a5c1}
+
+.inquiry-case .matrix thead th:last-child{background:#1054b8;font-size:1.85cqw}
+
+
+.inquiry-case .matrix thead th:first-child{background:#16375d}
+
+
+.sales-open,#sales-data button{display:inline-block;width:auto;height:auto;white-space:nowrap;background:#e6efff;color:#103e83;border:0;border-radius:.45cqw;font:600 1.32cqw Plex,sans-serif;padding:.45cqw .9cqw;cursor:pointer}
+#sales-data{margin:auto;width:76cqw;padding:2.5cqw;border:0;border-radius:1cqw;color:#10284a;--line:#c4d1e0;--accent:#1054b8;--soft:#eaf2ff}
+#sales-data::backdrop{background:#06132b9c}
+#sales-data button{float:right}
+#sales-data h3{margin:0 0 1.6cqw;font-size:2.1cqw}
+#sales-data tbody tr:last-child td{font-weight:600;background:#eaf2ff}
+
+.lesson:has(.sales-open) .quote.insight{font-size:1.96cqw}
+
+.arena-compare .stage{top:13.6cqw;bottom:7.8cqw}
+.arena-compare h2{font-size:3.35cqw}
+.arena-compare .rankings{display:grid;grid-template-columns:1.04fr 1fr;gap:2.2cqw}
+.arena-compare .rankings>div{display:grid;grid-template-rows:3.4cqw 1fr 1fr;gap:.6cqw;border:0;padding:0}
+.arena-compare .rankings h3{font-size:1.48cqw;line-height:2.15cqw;margin:0;color:#1054b8}
+.arena-compare .quote{margin:1.25cqw 0 0;padding:.9cqw 1.4cqw;font-size:1.88cqw;text-align:center}
+
+
+
+.arena-compare .rankings>.rank-main{display:block}
+.date-ranks{width:100%;table-layout:fixed;border-spacing:0;color:#16375d;line-height:1.35;font-variant-numeric:tabular-nums}
+.date-ranks caption{text-align:left;background:#16375d;color:white;font-size:1.56cqw;font-weight:600;line-height:3.4cqw;padding-left:1cqw}
+.date-ranks th{font-weight:600;font-size:1.4cqw;text-align:center;background:#e6edf6}
+.date-ranks thead th{height:3.15cqw}
+.date-ranks thead th:nth-child(2){background:#d4e0ee;color:#294666}
+.date-ranks thead th:last-child{background:#1054b8;color:white}
+.date-ranks tbody :is(th,td){height:5.55cqw;border-bottom:1px solid #c5d3e5}
+.date-ranks td{background:white;padding:0 .85cqw;text-align:left}
+.date-ranks td:last-child{background:#eaf2ff;color:#104c9f}
+.date-ranks td div{display:flex;justify-content:space-between;align-items:baseline}
+.date-ranks td b,.date-ranks td span{font-size:1.34cqw;font-weight:600}
+.date-ranks td small{display:block;font-size:1.02cqw;color:#60728a;margin-top:.17cqw}
+
+.arena-compare .rankings>.rank-ref{display:block}
+.item-ranks caption{background:#385777}
+.item-ranks thead th:not(:first-child){background:#d4e0ee;color:#294666;font-size:1.28cqw}
+.item-ranks thead small{font-weight:400;font-size:1cqw;color:#455e78}
+.item-ranks tbody td{padding:0 .15cqw;text-align:center;color:#233f60;background:white;line-height:1.18}
+.item-ranks :is(td,th)+:is(td,th){border-left:1px solid #d1dce9}
+.item-ranks td b{font-size:1.28cqw}
+.item-ranks td small{font-size:.95cqw;letter-spacing:-.035em}
+
+.service-fit .stage{top:13.8cqw;bottom:7.1cqw}
+.service-fit .matrix tbody td{text-align:left;padding-left:2.25cqw;font-size:1.67cqw}
+.service-fit .quote{margin:1.2cqw 0 0;padding:1cqw 1.4cqw;font-size:2cqw;text-align:center}
+
+/* 23페이지: AI 활용 시연 사례 */
+.lesson.dark.demo-cases{background:var(--cover-bg);--accent:#62f1d4;--sub:#cde1ff}
+.demo-cases h2{text-align:center;font-size:3.9cqw;line-height:1.18;margin-top:2cqw}
+.demo-cases h2 span{color:var(--accent)}
+.case-grid{position:absolute;inset:20.5cqw 6cqw 9.6cqw;display:grid;grid-template-columns:repeat(3,1fr);gap:2.2cqw}
+.case-grid>div{display:flex;flex-direction:column;border-top:.18cqw solid var(--accent);background:rgba(255,255,255,.04);border-radius:0 0 .8cqw .8cqw;padding:1.3cqw 1.5cqw;color:var(--sub);font-size:1.4cqw;line-height:1.42}
+.case-grid em{font-style:normal;font-size:1.2cqw;letter-spacing:.06em;color:var(--accent)}
+.case-grid h3{font-size:2.1cqw;margin:.3cqw 0 .7cqw}
+.case-grid ol{margin:0;padding-left:1.7cqw;flex:1;border:0;list-style:decimal}
+.case-grid li{display:list-item;height:auto;margin:.15cqw 0;border:0;font-size:inherit;font-weight:400;letter-spacing:-.02em}
+.case-grid>div{min-width:0}
+.case-grid li::marker{color:var(--accent);font-weight:600}
+.case-grid p{margin:.8cqw 0 0;padding-top:.8cqw;border-top:.08cqw solid var(--line);font-size:1.3cqw}
+.case-grid p b{display:block;color:var(--accent);font-weight:600;font-size:1.2cqw;letter-spacing:.04em;margin-bottom:.2cqw}
+.case-grid .site{--accent:#ffd36b}
+.demo-cases:not([hidden]) .case-grid>div{animation:enterSlide .4s ease-out .15s backwards}
+.demo-cases:not([hidden]) .case-grid>div:nth-child(2){animation-delay:.3s}
+.demo-cases:not([hidden]) .case-grid>div:nth-child(3){animation-delay:.45s}
+.demo-cases .demo-go{position:absolute;bottom:3.6cqw;left:50%;transform:translateX(-50%);border-radius:2cqw;background:#62f1d4;color:#071833;font-size:1.38cqw;font-weight:600;padding:.66cqw 1.85cqw;text-decoration:none}
+.demo-cases .demo-go:hover{background:#a2ffeb}
+
+/* 23페이지 간단 버전 */
+.case-grid.simple{inset:22cqw 14cqw 15cqw;grid-template-columns:repeat(2,1fr);gap:3cqw}
+.case-grid.simple>div{justify-content:flex-start;padding:2.2cqw 2.6cqw}
+.case-grid.simple em{font-size:1.6cqw;margin-bottom:1cqw}
+.case-grid.simple ul{margin:0;padding:0;border:0;list-style:none}
+.case-grid.simple li{display:block;height:auto;border:0;font-size:2.6cqw;font-weight:600;color:white;letter-spacing:-.03em;margin:.6cqw 0}
+.case-grid.simple li::before{content:"";display:inline-block;width:.9cqw;height:.9cqw;border-radius:50%;background:var(--accent);margin-right:1.1cqw;vertical-align:middle}
+
+/* 23페이지 강사 에이전트 화면 */
+.case-grid.simple{inset:20.5cqw 9cqw 9.5cqw;grid-template-columns:1.55fr 1fr}
+.case-grid.simple .agent{display:grid;grid-template-columns:1.25fr 1fr;grid-template-rows:auto 1fr;column-gap:2cqw;align-content:start}
+.case-grid.simple .agent em{grid-column:1/-1}
+.agent-shot{display:block;position:relative;border-radius:.7cqw;overflow:hidden;border:.1cqw solid var(--line)}
+.agent-shot img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top}
+.agent-shot span{position:absolute;left:0;right:0;bottom:0;padding:.5cqw .9cqw;background:rgba(7,24,51,.88);color:var(--accent);font-size:1.2cqw;font-weight:600}
+.case-grid.simple .agent ul{align-self:center}
+.case-grid.simple li{white-space:nowrap;font-size:2.3cqw}
+/* 22페이지 카드 설명 문구: 작게, 톤 다운 */
+.recap-flow>div{font-size:1.2cqw;color:#8fa3c0}
+/* 하단 강조 문구 크기 전체 통일 (5·6·11·12·17·19·20·21페이지 기준) */
+section.lesson .quote.insight{font-size:2.24cqw !important;padding:1cqw 1.4cqw !important}
