@@ -110,6 +110,7 @@ main{--corner-center:4.75cqw;--corner-right:5.472cqw;--corner-size:7.656cqw;--or
 #cover:not([hidden]) ~ .corner-art{display:none}
 #cover[hidden] ~ #timing{right:13cqw}
 .cover-ribbon{position:absolute;top:50%;right:-1.08cqw;transform:translateY(-50%);width:56.16cqw;pointer-events:none;filter:drop-shadow(0 1.2cqw 2cqw #02265480)}
+.slide-context{caption-side:top;text-align:left;margin:0;padding-bottom:.45cqw;font-size:1.2cqw;color:#526a88}
 .evolution .cards>div{position:relative;display:flex;flex-direction:column}
 .evolution .cards>div:not(:last-child)::after{content:"→";position:absolute;right:-2.28cqw;top:3.85cqw;color:var(--accent);font-size:2cqw}
 .evolution h3{margin:.7cqw 0 1cqw}
@@ -323,13 +324,15 @@ main:has(> .lesson:not([hidden])) > .corner-art{top:2.4cqw}
 main:has(> .lesson:not([hidden])) > .org-name{display:flex;color:#71839b}
 main:has(> .lesson.dark:not([hidden])) > .org-name{color:#90a5c1}
 
-.inquiry-case .matrix thead th:last-child{background:#1054b8;font-size:1.85cqw}
+.inquiry-case .matrix thead th:last-child{font-size:1.85cqw}
 
 
 .inquiry-case .matrix thead th:first-child{background:#16375d}
 
 
 .sales-open,#sales-data button{display:inline-block;width:auto;height:auto;white-space:nowrap;background:#e6efff;color:#103e83;border:0;border-radius:.45cqw;font:600 1.32cqw Plex,sans-serif;padding:.45cqw .9cqw;cursor:pointer}
+.completion-card{position:relative}
+.completion-card .sales-open{position:absolute;right:0;top:-.55cqw;translate:0 -100%;font-size:1.14cqw}
 #sales-data{margin:auto;width:76cqw;padding:2.5cqw;border:0;border-radius:1cqw;color:#10284a;--line:#c4d1e0;--accent:#1054b8;--soft:#eaf2ff}
 #sales-data::backdrop{background:#06132b9c}
 #sales-data button{float:right}
@@ -466,3 +469,11 @@ main:has(> .demo-insights:not([hidden])) > :is(.network,.corner-art){display:non
 .recap-comment{margin:0;text-align:center;font-size:1.4cqw;line-height:1.5;color:var(--sub);word-break:keep-all}
 .recap-comment small{font-size:.95cqw}
 .recap-comment strong{margin-inline:.65cqw;color:var(--accent);font-weight:600}
+
+/* 비교 대상 열의 제목 색상 */
+table.comparison-table thead th:nth-child(2n){background:#16375d;color:#fff}
+table.comparison-table thead th:nth-child(2n+3){background:#385777;color:#fff}
+
+.table-check{color:#1054b8;font-weight:700}
+
+.part-next{margin-left:.5cqw;font-size:.95cqw;color:inherit;white-space:nowrap;vertical-align:middle}
