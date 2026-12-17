@@ -41,7 +41,7 @@ const pageButtons=slides.map((slide,i)=>{
  number.textContent=String(i+1).padStart(2,'0')
  const caption=document.createElement('span')
  const label=slide.matches('#cover')?'표지':slide.matches('#agenda')?'강연 목차':
-   slide.matches('.recap')?'업무 위임의 완료 기준':slide.matches('.demo-insights')?'내일부터 달라질 일하는 방식':slide.matches('.end')?'감사합니다 · Q&A':
+   slide.matches('.recap')?'업무 위임의 완료 기준':slide.matches('.demo-insights')?'시연 인사이트':slide.matches('.end')?'감사합니다 · Q&A':
    slide.querySelector('header span').textContent.replace(/^\d+\.\s*/,'')
  caption.textContent=label
  button.append(number,caption)
