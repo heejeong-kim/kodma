@@ -422,7 +422,7 @@ section.lesson .quote.insight{font-size:2.24cqw !important;padding:1cqw 1.4cqw !
 
 /* 23페이지: 시연 후 인사이트 */
 .lesson.dark.demo-insights{background:var(--cover-bg);--accent:#62f1d4;--sub:#cde1ff}
-main:has(> .demo-insights:not([hidden])) > :is(.network,.corner-art){display:none}
+main:has(> .demo-insights:not([hidden])) > .network{display:none}
 .demo-insights .stage{inset:5cqw 6cqw 7cqw;justify-content:space-between;gap:2cqw;text-align:center}
 .demo-insights .demo-title{margin:0;font-size:3.9cqw;line-height:1.35;word-break:keep-all}
 .demo-title span{color:var(--accent)}
