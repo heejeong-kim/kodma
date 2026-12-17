@@ -421,12 +421,11 @@ section.lesson .quote.insight{font-size:2.24cqw !important;padding:1cqw 1.4cqw !
 
 /* 23페이지: 시연 후 인사이트 */
 .lesson.dark.demo-insights{background:var(--cover-bg);--accent:#62f1d4;--sub:#cde1ff}
-.demo-insights h2{font-size:4.15cqw;margin-top:2.4cqw}
-.demo-insights .stage{inset:14.5cqw 6cqw 7.6cqw;justify-content:space-between;gap:1.1cqw}
+.demo-insights h2{font-size:3.25cqw;margin-top:2.4cqw}
+.demo-insights .stage{inset:14.5cqw 6cqw 7.6cqw;justify-content:center;gap:2.4cqw}
 .insight-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.4cqw 2cqw}
 .insight-grid>div{border-top:.16cqw solid var(--accent);background:#ffffff08;padding:1.05cqw 1.4cqw 1.15cqw;border-radius:0 0 .65cqw .65cqw}
 .insight-grid em{display:block;font-size:1.35cqw;letter-spacing:0}
 .insight-grid h3{font-size:2.23cqw;line-height:1.25;margin:.42cqw 0 .6cqw;letter-spacing:-.055em}
 .insight-grid p{font-size:1.54cqw;line-height:1.4;color:var(--sub);margin:0;letter-spacing:-.035em}
 section.demo-insights .quote.insight{font-size:1.88cqw !important;padding:1.05cqw .6cqw !important;text-align:center;margin:0;line-height:1.4;background:#12335d}
-.demo-insights .reflection{text-align:center;color:white;font-size:2cqw;font-weight:600;line-height:1.35;letter-spacing:-.045em}
